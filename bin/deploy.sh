@@ -7,7 +7,8 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
-export JAVA_HOME="${JAVA_HOME:-/home/max/.sdkman/candidates/java/21.0.9-tem}"
+# Always JDK 21 (the pom needs it); the shell default JAVA_HOME may be 17. Override with DEPLOY_JAVA_HOME.
+export JAVA_HOME="${DEPLOY_JAVA_HOME:-/home/max/.sdkman/candidates/java/21.0.9-tem}"
 export PATH="$JAVA_HOME/bin:$PATH"
 
 die() { echo "deploy: $*" >&2; exit 1; }
